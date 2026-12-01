@@ -302,7 +302,7 @@ namespace StrmInfo.Engine
                         if ((DateTime.UtcNow - lastLog).TotalSeconds >= 60)
                         {
                             lastLog = DateTime.UtcNow;
-                            Log.Info($"Progress: {_done}/{_total}, {_ok} ok, {_failed} failed, {_timedOut} timed out, {_skipped} already had media info");
+                            Log.Info($"Progress: {_done}/{_total}, {_ok} ok, {_failed} failed, {_timedOut} timed out, {_skipped} skipped");
                         }
                         if (c.PauseAtMemoryPercent > 0 && Interlocked.Increment(ref probed) % 20 == 0 && MemoryHigh(c, out var why))
                         {
@@ -348,7 +348,7 @@ namespace StrmInfo.Engine
                         ["stopped"] = _stopReason,
                     };
                     _phase = "idle"; _current.Clear(); _runCts = null;
-                    Log.Info($"Run finished in {secs}s: {_ok} ok, {_failed} failed, {_timedOut} timed out, {_skipped} already had media info"
+                    Log.Info($"Run finished in {secs}s: {_ok} ok, {_failed} failed, {_timedOut} timed out, {_skipped} skipped"
                              + (_stopReason != null ? $" (stopped: {_stopReason})" : ""));
                 }
                 try { Store.WriteJson(P("last.json"), _last); } catch { }
@@ -471,6 +471,7 @@ namespace StrmInfo.Engine
             var name = item is MediaBrowser.Controller.Entities.TV.Episode ep && !string.IsNullOrEmpty(ep.SeriesName)
                 ? $"{ep.SeriesName} S{ep.ParentIndexNumber:00}E{ep.IndexNumber:00}" : item.Name;
             if (c.StrmOnly && !item.IsShortcut) return ("skipped", name, "not a .strm item");
+            if (!c.StrmOnly && c.SkipStrm && item.IsShortcut) return ("skipped", name, ".strm item (skipped by setting)");
             if (item.GetMediaStreams().Any(s => s.Type == MediaStreamType.Video || s.Type == MediaStreamType.Audio))
                 return ("skipped", name, "already has media info");
 
@@ -592,6 +593,7 @@ namespace StrmInfo.Engine
             var c = _config();
             if (!c.ProbeNewItems || item == null || item.IsVirtualItem || !(item is Video)) return;
             if (c.StrmOnly && !item.IsShortcut) return;
+            if (!c.StrmOnly && c.SkipStrm && item.IsShortcut) return;
             var type = item.GetType().Name;
             if (!(type == "Movie" && c.IncludeMovies || type == "Episode" && c.IncludeEpisodes
                   || (type == "Video" || type == "MusicVideo") && c.IncludeOtherVideos)) return;

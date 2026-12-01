@@ -14,6 +14,9 @@ namespace StrmInfo
 
         /// <summary>Only .strm items. Off = any video in scope without media info.</summary>
         public bool StrmOnly { get; set; } = true;
+        /// <summary>Only regular files: skip .strm items (e.g. while moving a library from .strm
+        /// files to a mount, where the .strm copies are about to go). Ignored with StrmOnly.</summary>
+        public bool SkipStrm { get; set; }
 
         /// <summary>Probes at the same time. Keep within the provider's connection limit.</summary>
         public int Concurrency { get; set; } = 1;

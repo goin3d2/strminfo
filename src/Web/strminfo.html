@@ -120,7 +120,8 @@
         <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="IncludeEpisodes" /><span>TV episodes</span></label>
         <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="IncludeOtherVideos" /><span>Other videos (music videos, home videos)</span></label>
         <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="StrmOnly" /><span>Only .strm items</span></label>
-        <div class="fieldDescription" style="margin-bottom:1em">Items that already have media info are always skipped. Turn off "Only .strm items" to also probe regular files that are missing it.</div>
+        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="SkipStrm" /><span>Skip .strm items (regular files only)</span></label>
+        <div class="fieldDescription" style="margin-bottom:1em">Items that already have media info are always skipped. Turn off "Only .strm items" to also probe regular files that are missing it. "Skip .strm items" then leaves .strm items out, e.g. while moving a library from .strm files to a mounted folder, when the .strm copies are about to be removed.</div>
         <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="NewestFirst" /><span>Newest items first</span></label>
       </div>
       <div class="verticalSection">

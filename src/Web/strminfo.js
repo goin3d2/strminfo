@@ -4,7 +4,7 @@ define(['loading', 'emby-input', 'emby-button', 'emby-checkbox', 'emby-select'],
     var pluginId = '3f9b6a1e-5c2d-4e8f-a7b4-91d0c6e2f853';
     var PHASES = { idle: 'Idle', listing: 'Finding items', probing: 'Probing', 'waiting for library scan': 'Waiting for the library scan' };
     var RESULTS = { ok: 'OK', failed: 'Failed', timeout: 'Timed out' };
-    var BOOLS = ['IncludeMovies', 'IncludeEpisodes', 'IncludeOtherVideos', 'StrmOnly', 'NewestFirst', 'PauseDuringLibraryScan', 'ProbeNewItems', 'ExtractChapters'];
+    var BOOLS = ['IncludeMovies', 'IncludeEpisodes', 'IncludeOtherVideos', 'StrmOnly', 'SkipStrm', 'NewestFirst', 'PauseDuringLibraryScan', 'ProbeNewItems', 'ExtractChapters'];
     var NUMS = ['Concurrency', 'TimeoutSeconds', 'DelayMs', 'MaxItemsPerRun', 'MaxRunMinutes', 'StopAfterFailuresInRow', 'RetryFailedAfterDays', 'PauseAtMemoryPercent'];
 
     function esc(s) {
@@ -175,7 +175,7 @@ define(['loading', 'emby-input', 'emby-button', 'emby-checkbox', 'emby-select'],
                     [busy ? 'Read this run' : 'Read last run', '<span class="smi-num-ok">' + fmtN(src.ok) + '</span>', 'items now have media info'],
                     ['Failed', '<span class="smi-num-bad">' + fmtN(src.failed) + '</span>', 'no usable stream'],
                     ['Timed out', '<span class="smi-num-warn">' + fmtN(src.timed_out) + '</span>', 'no answer in time'],
-                    ['Skipped', fmtN(src.skipped), 'already had media info'],
+                    ['Skipped', fmtN(src.skipped), 'already had media info, or left out by a setting'],
                     ['On the Failed list', fmtN(s.failures), '<a href="#" data-go="failures" class="button-link">See them</a>'],
                 ];
                 if (s.new_waiting) {

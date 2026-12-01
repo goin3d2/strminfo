@@ -11,7 +11,7 @@ Emby normally fills in media info for a `.strm` item the first time it's played,
 ## Features
 
 - **Library scope:** pick which Emby libraries are probed, and count how many items in each still need media info.
-- **Item types:** movies, TV episodes and other videos, each on or off. By default only `.strm` items are probed; turn that off to also cover regular files that are missing media info.
+- **Item types:** movies, TV episodes and other videos, each on or off. By default only `.strm` items are probed; turn that off to also cover regular files that are missing media info. "Skip .strm items" then probes regular files only, which helps while moving a library from `.strm` files to a mounted folder.
 - **Pace:** probes at the same time (1 by default), timeout, a pause after each probe, and the user agent sent to the provider.
 - **Limits:** stop a run after a number of items or minutes (a nightly window carries on where it stopped next time), stop when too many probes fail in a row (provider down or at its connection limit), and wait while an Emby library scan is running.
 - **Failed items** are listed with the reason and skipped until a retry period has passed (7 days by default). Clear the list to try them all again.
